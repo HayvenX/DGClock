@@ -19,7 +19,7 @@ const citiesData = {
             { name: 'Bay Bridge, San Francisco', lat: 37.77, lon: -122.41, emoji: '🌉', youtubeId: 'CXYr04BWvmc', timezone: 'America/Los_Angeles', tags: ['city', 'usa', 'bridge', 'popular'] },
             // No static streams currently
             // { name: 'Allegiant Stadium, Las Vegas', lat: 36.16, lon: -115.13, emoji: '🎰', youtubeId: '_rmUXOHSf0w', timezone: 'America/Los_Angeles', tags: ['city', 'usa', 'night', 'neon', 'popular'] },
-            { name: 'Jackson Hole Town Square', lat: 43.47, lon: -110.76, emoji: '🦌', youtubeId: 'J05gAbj2eBQ', timezone: 'America/Denver', tags: ['nature', 'mountains', 'usa', 'snow', 'cozy'] },
+            { name: 'Jackson Hole Town Square', lat: 43.47, lon: -110.76, emoji: '🦌', youtubeId: 'ykBTJHb8NM8', timezone: 'America/Denver', tags: ['nature', 'mountains', 'usa', 'snow', 'cozy'] },
             { name: 'Chicago', lat: 41.87, lon: -87.62, emoji: '🍕', youtubeId: '_ud0kfPE9XE', timezone: 'America/Chicago', tags: ['city', 'usa'] },
             { name: 'Port of Miami, Miami', lat: 25.76, lon: -80.19, emoji: '🌴', youtubeId: 'm1R-LmvVt30', timezone: 'America/New_York', tags: ['city', 'usa', 'beach', 'ocean'] },
             { name: 'Washington Monument, Washington D.C.', lat: 38.90, lon: -77.03, emoji: '🏛️', youtubeId: 'mG2gAWY_Guw', timezone: 'America/New_York', tags: ['city', 'usa', 'history'] },
@@ -65,7 +65,7 @@ const citiesData = {
             { name: 'Lake Windermere', lat: 54.41, lon: -2.94, emoji: '🏞️', youtubeId: 'MK6MjpRLPWs', timezone: 'Europe/London', tags: ['lake', 'nature', 'uk', 'england', 'water', 'resort'] }
         ]},
         "France": { code: "fr", cities: [
-            { name: 'Eiffel Tower, Paris', lat: 48.85, lon: 2.35, emoji: '🗼', youtubeId: 'YkKGantlWH0', timezone: 'Europe/Paris', tags: ['city', 'europe', 'france', 'romantic', 'popular'] }
+            { name: 'Paris', lat: 48.85, lon: 2.35, emoji: '🗼', youtubeId: 'QI-PPEW2Bgc', timezone: 'Europe/Paris', tags: ['city', 'europe', 'france', 'skyline', 'popular'] }
         ]},
         "Netherlands": { code: "nl", cities: [
             { name: 'Centraal Station, Amsterdam', lat: 52.36, lon: 4.90, emoji: '🚲', youtubeId: '1phWWCgzXgM', timezone: 'Europe/Amsterdam', tags: ['city', 'europe', 'netherlands', 'bikes'] }
