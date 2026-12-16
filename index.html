@@ -9,9 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="https://static.thenounproject.com/png/1495285-200.png">
     
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    
     <link rel="stylesheet" href="main.css">
     <script src="data.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="map.js" defer></script>
     
     <title>DG Clock</title>
 </head>
@@ -37,6 +41,12 @@
                 <button id="close-btn">×</button>
             </div>
             
+            <div class="map-trigger-wrapper">
+                <button id="open-map-btn" type="button">
+                    <span class="map-trigger-badge">🌍 Explore World Map</span>
+                </button>
+            </div>
+
             <div class="search-container">
                 <input type="text" id="city-search" placeholder="Search place... 🔍" autocomplete="off">
                 <div id="search-results" class="search-results hidden"></div>
@@ -85,5 +95,18 @@
     
     <div id="hide-hint">Click anywhere to restore interface 👁️</div>
     
+    <div id="map-modal" class="hidden">
+    <div class="map-modal-content">
+        <div class="map-modal-header">
+            <div>
+                <h3>World Live Cams</h3>
+                <span class="live-dot">●</span>
+                <span id="map-subtitle"> — Live Locations</span>
+            </div>
+            
+            <button id="close-map-btn" type="button">×</button>
+        </div>
+        <div id="world-map"></div>
+    </div>
 </body>
 </html>
