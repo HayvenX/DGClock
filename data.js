@@ -56,7 +56,7 @@ const citiesData = {
     "Europe": {
         "Spain": { code: "es", cities: [
             { name: 'Tamariu', lat: 41.91, lon: 3.20, emoji: '🏖️', youtubeId: 'wiVzU1mcCTA', timezone: 'Europe/Madrid', tags: ['beach', 'europe', 'spain', 'ocean'] },
-            { name: 'Balcón de Europa, Nerja, Spain', lat: 36.74, lon: -3.88, emoji: '🌴', youtubeId: 'liW4_fLCE5A', timezone: 'Europe/Madrid', tags: ['coast', 'nerja', 'spain', 'live'] }
+            { name: 'Balcón de Europa, Nerja', lat: 36.74, lon: -3.88, emoji: '🌴', youtubeId: 'liW4_fLCE5A', timezone: 'Europe/Madrid', tags: ['coast', 'nerja', 'spain', 'live'] }
         ]},
         "Ireland": { code: "ie", cities: [
             { name: 'Dublin', lat: 53.34, lon: -6.26, emoji: '☘️', youtubeId: '3nyPER2kzqk', timezone: 'Europe/Dublin', tags: ['city', 'europe', 'ireland'] }
