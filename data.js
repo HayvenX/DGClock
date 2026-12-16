@@ -59,7 +59,7 @@ const citiesData = {
             { name: 'Balcón de Europa, Nerja', lat: 36.74, lon: -3.88, emoji: '🌴', youtubeId: 'liW4_fLCE5A', timezone: 'Europe/Madrid', tags: ['coast', 'nerja', 'spain', 'live'] }
         ]},
         "Ireland": { code: "ie", cities: [
-            { name: 'Dublin', lat: 53.34, lon: -6.26, emoji: '☘️', youtubeId: '3nyPER2kzqk', timezone: 'Europe/Dublin', tags: ['city', 'europe', 'ireland'] }
+            { name: 'The Temple Bar, Dublin', lat: 53.34, lon: -6.26, emoji: '☘️', youtubeId: '3nyPER2kzqk', timezone: 'Europe/Dublin', tags: ['city', 'europe', 'ireland'] }
         ]},
         "UK": { code: "gb", cities: [
             { name: 'Lake Windermere', lat: 54.41, lon: -2.94, emoji: '🏞️', youtubeId: 'MK6MjpRLPWs', timezone: 'Europe/London', tags: ['lake', 'nature', 'uk', 'england', 'water', 'resort'] }
