@@ -143,7 +143,7 @@ const citiesData = {
         ]},
         "Japan": { code: "jp", cities: [
             { name: 'Mount Fuji, Shizuoka', lat: 35.36, lon: 138.72, emoji: '🗻', youtubeId: 'FTucq1b8py8', timezone: 'Asia/Tokyo', tags: ['nature', 'mountains', 'japan', 'asia'] },
-            { name: 'Tokyo, Japan', lat: 35.65, lon: 139.70, emoji: '🌸', youtubeId: '_k-5U7IeK8g', timezone: 'Asia/Tokyo', tags: ['city', 'asia', 'japan', 'neon', 'popular'] }
+            { name: 'Tokyo', lat: 35.65, lon: 139.70, emoji: '🌸', youtubeId: '_k-5U7IeK8g', timezone: 'Asia/Tokyo', tags: ['city', 'asia', 'japan', 'neon', 'popular'] }
         ]}
     },
     
