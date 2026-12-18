@@ -1,9 +1,11 @@
 let worldMap = null
+let activeMarker = null
 const mapMarkers = new Map()
 
 const mapModal = document.getElementById('map-modal')
 const openMapBtn = document.getElementById('open-map-btn')
 const closeMapBtn = document.getElementById('close-map-btn')
+const issBtn = document.getElementById('iss-btn')
 const mapSubtitle = document.getElementById('map-subtitle')
 
 openMapBtn.addEventListener('click', () => {
@@ -12,7 +14,8 @@ openMapBtn.addEventListener('click', () => {
 
     if (!worldMap) {
         initWorldMap()
-    } else {
+    } 
+    else {
         setTimeout(() => worldMap.invalidateSize(), 50)
     }
     syncActiveMapPin()
@@ -30,6 +33,21 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !mapModal.classList.contains('hidden')) closeMapModal()
 })
 
+issBtn.addEventListener('click', () => {
+    selectCity(allCitiesList.find(city => city.name === 'ISS, Earth Orbit'))
+    syncActiveMapPin()
+    closeMapModal()
+})
+
+function createTooltipContent(city) {
+    const content = document.createElement('span')
+    content.append(`${city.emoji} `)
+    const cityName = document.createElement('strong')
+    cityName.textContent = city.name
+    content.append(cityName)
+    return content
+}
+
 function initWorldMap() {
     worldMap = L.map('world-map', {
         center: [25, 10],
@@ -40,7 +58,7 @@ function initWorldMap() {
     })
 
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-        attribution: '&copy Esri'
+        attribution: '&copy; Esri'
     }).addTo(worldMap)
 
     allCitiesList.forEach(city => {
@@ -48,14 +66,14 @@ function initWorldMap() {
 
         const pinIcon = L.divIcon({
             className: '',
-            html: `<div class="cam-pin" data-pin-city="${city.name}"></div>`,
+            html: `<div class="cam-pin"></div>`,
             iconSize: [12, 12],
             iconAnchor: [6, 6]
         })
 
         const marker = L.marker([city.lat, city.lon], { icon: pinIcon }).addTo(worldMap)
 
-        marker.bindTooltip(`${city.emoji} <strong>${city.name}</strong>`, {
+        marker.bindTooltip(createTooltipContent(city), {
             direction: 'top',
             offset: [0, -8],
             className: 'dark-cam-tooltip'
@@ -72,8 +90,11 @@ function initWorldMap() {
 }
 
 function syncActiveMapPin() {
-    document.querySelectorAll('.cam-pin.active-pin').forEach(el => el.classList.remove('active-pin'))
-    const activePinEl = document.querySelector(`.cam-pin[data-pin-city="${activeCity.name}"]`)
-    if (activePinEl) activePinEl.classList.add('active-pin')
+    activeMarker?.getElement()?.querySelector('.cam-pin')?.classList.remove('active-pin')
+    activeMarker = mapMarkers.get(activeCity.name) || null
+    activeMarker?.getElement()?.querySelector('.cam-pin')?.classList.add('active-pin')
+
+    issBtn?.classList.toggle('active-pin', activeCity.timezone === 'Etc/UTC')
+
     mapSubtitle.textContent = `${allCitiesList.length} Locations`
 }

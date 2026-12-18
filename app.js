@@ -58,7 +58,7 @@ window.onYouTubeIframeAPIReady = function() {
             'cc_load_policy': 0,
             'iv_load_policy': 3,
             'disablekb': 1,
-            'playlist': activeCity.youtubeId 
+            'playlist': activeCity.youtubeId
         },
         events: {
             'onReady': (event) => {

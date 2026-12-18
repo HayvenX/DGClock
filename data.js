@@ -1,14 +1,18 @@
 const citiesData = {
     "Pacific": {
-        "USA": { code: "us", cities: [
-            { name: 'Kea Lani Resort, Maui', lat: 21.30, lon: -157.85, emoji: '🌺', youtubeId: 'G1zgkkguCyc', timezone: 'Pacific/Honolulu', tags: ['ocean', 'beach', 'usa', 'nature', 'island'] }
-        ]},
         "New Zealand": { code: "nz", cities: [
             { name: 'Viaduct Harbour, Auckland', lat: -36.84, lon: 174.76, emoji: '⛵', youtubeId: 'wVtzYZkjQS8', timezone: 'Pacific/Auckland', tags: ['city', 'ocean', 'bridge', 'new zealand'] }
+        ]},
+        "USA": { code: "us", cities: [
+            { name: 'Kea Lani Resort, Maui', lat: 21.30, lon: -157.85, emoji: '🌺', youtubeId: 'G1zgkkguCyc', timezone: 'Pacific/Honolulu', tags: ['ocean', 'beach', 'usa', 'nature', 'island'] }
         ]}
     },
     
     "America": {
+        "Greenland": { code: "gl", cities: [
+            { name: 'Nuuk', lat: 64.18, lon: -51.72, emoji: '🌌', youtubeId: 'yLZcOmIV36g', timezone: 'America/Nuuk', tags: ['city', 'capital', 'cold', 'greenland', 'ocean'] },
+            { name: 'Ilulissat Icefjord, Ilulissat', lat: 69.21, lon: -51.09, emoji: '🧊', youtubeId: 'VVa_nZtUofE', timezone: 'America/Godthab', tags: ['nature', 'iceberg', 'cold', 'greenland', 'ocean'] }
+        ]},
         "Canada": { code: "ca", cities: [
             { name: 'Spray Valley, Banff', lat: 51.17, lon: -115.57, emoji: '🌲', youtubeId: 'HghxOQ12dy4', timezone: 'America/Edmonton', tags: ['nature', 'mountains', 'snow', 'canada', 'lake'] },
             { name: 'CN Tower, Toronto', lat: 43.65, lon: -79.38, emoji: '🍁', youtubeId: 'bbjwotvAvDM', timezone: 'America/Toronto', tags: ['city', 'canada'] },
@@ -34,10 +38,6 @@ const citiesData = {
         ]},
         "Brazil": { code: "br", cities: [
             { name: 'Copacabana beach, Rio de Janeiro', lat: -22.90, lon: -43.17, emoji: '🎭', youtubeId: 'A9Ztonz1Lgs', timezone: 'America/Sao_Paulo', tags: ['city', 'brazil', 'beach', 'popular'] }
-        ]},
-        "Greenland": { code: "gl", cities: [
-            { name: 'Nuuk', lat: 64.18, lon: -51.72, emoji: '🌌', youtubeId: 'yLZcOmIV36g', timezone: 'America/Nuuk', tags: ['city', 'capital', 'cold', 'greenland', 'ocean'] },
-            { name: 'Ilulissat Icefjord, Ilulissat', lat: 69.21, lon: -51.09, emoji: '🧊', youtubeId: 'VVa_nZtUofE', timezone: 'America/Godthab', tags: ['nature', 'iceberg', 'cold', 'greenland', 'ocean'] }
         ]}
     },
     
@@ -53,8 +53,8 @@ const citiesData = {
     
     "Europe": {
         "Spain": { code: "es", cities: [
-            { name: 'Tamariu', lat: 41.91, lon: 3.20, emoji: '🏖️', youtubeId: 'wiVzU1mcCTA', timezone: 'Europe/Madrid', tags: ['beach', 'europe', 'spain', 'ocean'] },
-            { name: 'Balcón de Europa, Nerja', lat: 36.74, lon: -3.88, emoji: '🌴', youtubeId: 'liW4_fLCE5A', timezone: 'Europe/Madrid', tags: ['coast', 'nerja', 'spain', 'live'] }
+            { name: 'Balcón de Europa, Nerja', lat: 36.74, lon: -3.88, emoji: '🌴', youtubeId: 'liW4_fLCE5A', timezone: 'Europe/Madrid', tags: ['coast', 'nerja', 'spain', 'live'] },
+            { name: 'Tamariu', lat: 41.91, lon: 3.20, emoji: '🏖️', youtubeId: 'wiVzU1mcCTA', timezone: 'Europe/Madrid', tags: ['beach', 'europe', 'spain', 'ocean'] }
         ]},
         "Ireland": { code: "ie", cities: [
             { name: 'The Temple Bar, Dublin', lat: 53.34, lon: -6.26, emoji: '☘️', youtubeId: '3nyPER2kzqk', timezone: 'Europe/Dublin', tags: ['city', 'europe', 'ireland'] }
@@ -66,7 +66,7 @@ const citiesData = {
             { name: 'Paris', lat: 48.85, lon: 2.35, emoji: '🗼', youtubeId: 'QI-PPEW2Bgc', timezone: 'Europe/Paris', tags: ['city', 'europe', 'france', 'skyline', 'popular'] }
         ]},
         "Netherlands": { code: "nl", cities: [
-            { name: 'Centraal Station, Amsterdam', lat: 52.36, lon: 4.90, emoji: '🚲', youtubeId: '1phWWCgzXgM', timezone: 'Europe/Amsterdam', tags: ['city', 'europe', 'netherlands', 'bikes'] }
+            { name: 'Central Station, Amsterdam', lat: 52.36, lon: 4.90, emoji: '🚲', youtubeId: '1phWWCgzXgM', timezone: 'Europe/Amsterdam', tags: ['city', 'europe', 'netherlands', 'bikes'] }
         ]},
         "Switzerland": { code: "ch", cities: [
             { name: 'Grimentz', lat: 46.17, lon: 7.57, emoji: '🏘️', youtubeId: 'iCxfe27HpaY', timezone: 'Europe/Zurich', tags: ['village', 'mountains', 'snow', 'switzerland', 'cozy', 'europe'] },
@@ -74,8 +74,8 @@ const citiesData = {
         ]},
         "Italy": { code: "it", cities: [
             { name: 'Valtellina, Livigno', lat: 46.53, lon: 10.13, emoji: '⛷️', youtubeId: 'wiiQxxIQ10w', timezone: 'Europe/Rome', tags: ['mountains', 'snow', 'ski', 'alps', 'italy', 'europe', 'nature'] },
-            { name: 'Cattolica', lat: 43.96, lon: 12.74, emoji: '🏖️', youtubeId: 'qWlry5rSTBo', timezone: 'Europe/Rome', tags: ['beach', 'ocean', 'italy', 'europe', 'resort'] },
             { name: 'Ponte delle Guglie, Venice', lat: 45.44, lon: 12.31, emoji: '🛶', youtubeId: 'mt7uE-n0YPI', timezone: 'Europe/Rome', tags: ['city', 'europe', 'italy', 'water', 'romantic'] },
+            { name: 'Cattolica', lat: 43.96, lon: 12.74, emoji: '🏖️', youtubeId: 'qWlry5rSTBo', timezone: 'Europe/Rome', tags: ['beach', 'ocean', 'italy', 'europe', 'resort'] },
             { name: 'Mount Etna, Sicily', lat: 37.75, lon: 14.99, emoji: '🌋', youtubeId: 'l7dshNvAvpw', timezone: 'Europe/Rome', tags: ['volcano', 'nature', 'mountains', 'italy', 'europe'] }
         ]},
         "Vatican": { code: "va", cities: [
@@ -107,8 +107,8 @@ const citiesData = {
             { name: 'Senyati Waterhole, Chobe, Botswana', lat: -17.87, lon: 25.24, emoji: '🐘', youtubeId: 'EdDdTrahHjI', timezone: 'Africa/Gaborone', tags: ['wildlife', 'nature', 'animals', 'africa', 'botswana', 'live'] }
         ]},
         "Kenya": { code: "ke", cities: [
-            { name: 'Lentorre', lat: -1.98, lon: 36.05, emoji: '🦍', youtubeId: 'bEmFpjwMOvs', timezone: 'Africa/Nairobi', tags: ['nature', 'animals', 'africa', 'wildlife', 'safari', 'kenya'] },
-            { name: 'Tsavo National Park', lat: -1.40, lon: 35.00, emoji: '🦁', youtubeId: 'Xe9CPAdyAro', timezone: 'Africa/Nairobi', tags: ['nature', 'animals', 'africa', 'wildlife', 'safari'] }
+            { name: 'Tsavo National Park', lat: -1.40, lon: 35.00, emoji: '🦁', youtubeId: 'Xe9CPAdyAro', timezone: 'Africa/Nairobi', tags: ['nature', 'animals', 'africa', 'wildlife', 'safari'] },
+            { name: 'Lentorre', lat: -1.98, lon: 36.05, emoji: '🦍', youtubeId: 'bEmFpjwMOvs', timezone: 'Africa/Nairobi', tags: ['nature', 'animals', 'africa', 'wildlife', 'safari', 'kenya'] }
         ]}
     },
 

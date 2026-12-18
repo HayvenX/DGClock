@@ -6,7 +6,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="https://static.thenounproject.com/png/1495285-200.png">
     
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -21,7 +21,7 @@
 </head>
 <body>
     <div id="video-container">
-        <div id="youtube-player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></div>
+        <div id="youtube-player"></div>
     </div>
     
     <div id="app-overlay">
@@ -103,10 +103,13 @@
                 <span class="live-dot">●</span>
                 <span id="map-subtitle"> — Live Locations</span>
             </div>
-            
-            <button id="close-map-btn" type="button">×</button>
+            <div class="map-header-actions">
+                <button id="iss-btn" type="button">🚀 ISS, Earth Orbit</button>
+                <button id="close-map-btn" type="button">×</button>
+            </div>
         </div>
         <div id="world-map"></div>
     </div>
+    </div>    
 </body>
 </html>
