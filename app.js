@@ -265,6 +265,12 @@ async function fetchWeather(lat, lon) {
     const tempElement = document.getElementById('temperature')
     const iconElement = document.getElementById('weather-icon')
     
+    if(activeCity.name === 'ISS, Earth Orbit') {
+        tempElement.textContent = 'N/A'
+        iconElement.textContent = '🛰️'
+        return
+    }
+    
     tempElement.textContent = '...' 
     iconElement.textContent = ''
 
@@ -321,7 +327,8 @@ function renderAccordion() {
     for (const [region, countries] of Object.entries(citiesData)) {
         const folderBtn = document.createElement('button')
         folderBtn.className = 'accordion-folder'
-        folderBtn.textContent = region
+        const citiesCount = Object.values(countries).reduce((sum, country) => sum + country.cities.length, 0)
+        folderBtn.textContent = `${getGlobeEmoji(region)} ${region} (${citiesCount})`
 
         const contentDiv = document.createElement('div')
         contentDiv.className = 'accordion-content'
