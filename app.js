@@ -16,10 +16,9 @@ const searchResults = document.getElementById('search-results')
 const muteBtn = document.getElementById('mute-btn')
 const volumeSlider = document.getElementById('volume-slider')
 
-
 const savedCityName = localStorage.getItem('lastCity')
 let activeCity = getCityByName(savedCityName) || citiesData["America"]["USA"].cities[0]
-let savedVolume = localStorage.getItem('yt-volume') || 50
+let savedVolume = localStorage.getItem('yt-volume') || 0
 let allCitiesList = []
 let player
 let timerId
@@ -265,7 +264,7 @@ async function fetchWeather(lat, lon) {
     const tempElement = document.getElementById('temperature')
     const iconElement = document.getElementById('weather-icon')
     
-    if(activeCity.name === 'ISS, Earth Orbit') {
+    if (activeCity.name === 'ISS, Earth Orbit') {
         tempElement.textContent = 'N/A'
         iconElement.textContent = '🛰️'
         return
@@ -333,11 +332,14 @@ function renderAccordion() {
         const contentDiv = document.createElement('div')
         contentDiv.className = 'accordion-content'
 
+        const innerDiv = document.createElement('div')
+        innerDiv.className = 'accordion-inner'
+
         for (const [countryName, countryData] of Object.entries(countries)) {
             const countryTitle = document.createElement('div')
             countryTitle.className = 'country-title'
             countryTitle.innerHTML = `<img src="https://flagcdn.com/w20/${countryData.code}.png" alt="flag"> ${countryName}`
-            contentDiv.appendChild(countryTitle)
+            innerDiv.appendChild(countryTitle)
 
             countryData.cities.forEach(city => {
                 const cityBtn = document.createElement('button')
@@ -354,14 +356,27 @@ function renderAccordion() {
                     selectCity(city)
                     closeSidebar()
                 })
-                
-                contentDiv.appendChild(cityBtn)
+
+                innerDiv.appendChild(cityBtn)
             })
         }
 
+        contentDiv.appendChild(innerDiv)
+
         folderBtn.addEventListener('click', function() {
-            this.classList.toggle('active')
-            contentDiv.classList.toggle('show')
+            // this.classList.toggle('active')
+            // contentDiv.classList.toggle('show')
+
+            const isFolderActive = this.classList.contains('active')
+            const prevActiveFolder = document.querySelector('.accordion-folder.active')
+
+            prevActiveFolder?.classList.remove('active')
+            prevActiveFolder?.nextElementSibling?.classList.remove('show')
+
+            if (!isFolderActive) {
+                this.classList.add('active')
+                contentDiv.classList.add('show')
+            }
         })
 
         container.appendChild(folderBtn)
