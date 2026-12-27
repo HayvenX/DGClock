@@ -38,18 +38,22 @@
         <div id="sidebar">
             <div id="sidebar-header">
                 <h2>Locations</h2>
-                <button id="close-btn">×</button>
+                <button id="sidebar-close-btn">×</button>
             </div>
             
             <div class="map-trigger-wrapper">
                 <button id="open-map-btn" type="button">
-                    <span class="map-trigger-badge">🌍 Explore World Map</span>
+                    <span class="map-trigger-badge">
+                        <span class="map-emoji">🌍</span>
+                        <span class="map-text">Explore World Map</span>
+                    </span>
                 </button>
-            </div>
 
-            <div class="search-container">
-                <input type="text" id="city-search" placeholder="Search place... 🔍" autocomplete="off">
-                <div id="search-results" class="search-results hidden"></div>
+                <div class="search-box">
+                    <button id="city-search-btn" type="button" aria-label="Search Place..." title="Search place...">🔍</button>
+                    <input type="text" id="city-search" placeholder="Search place..." autocomplete="off">
+                    <div id="search-results" class="search-results hidden"></div>
+                </div>
             </div>
             
             <div id="accordion-container"></div>

@@ -9,6 +9,7 @@ const year = document.getElementById('year')
 const cityName = document.getElementById('city-name')
 const timezoneName = document.getElementById('timezone')
 const appOverlay = document.getElementById('app-overlay')
+const sidebar = document.getElementById('sidebar')
 const hideUiBtn = document.getElementById('hide-ui-btn')
 const settingsBtn = document.getElementById('settings-btn')
 const settingsPanel = document.getElementById('settings-panel')
@@ -18,6 +19,9 @@ const searchInput = document.getElementById('city-search')
 const searchResults = document.getElementById('search-results')
 const muteBtn = document.getElementById('mute-btn')
 const volumeSlider = document.getElementById('volume-slider')
+const mapTriggerWrapper = document.querySelector('.map-trigger-wrapper')
+const searchBox = document.querySelector('.search-box')
+const citySearchBtn = document.getElementById('city-search-btn')
 
 const savedCityName = localStorage.getItem('lastCity')
 let activeCity = getCityByName(savedCityName) || citiesData["America"]["USA"].cities[0]
@@ -74,6 +78,15 @@ window.onYouTubeIframeAPIReady = function() {
 // ==========================================
 // 3. EVENT LISTENERS
 // ==========================================
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return
+    if (mapTriggerWrapper.classList.contains('search-active')) return
+    
+    if (sidebar.classList.contains('open')) {
+        closeSidebar()
+    }
+})
 
 // --- Volume & Mute Controls ---
 volumeSlider.value = savedVolume
@@ -166,6 +179,35 @@ searchInput.addEventListener('input', (e) => {
 document.addEventListener('click', (e) => {
     if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
         searchResults.classList.add('hidden')
+    }
+})
+
+function openSearch() {
+    mapTriggerWrapper.classList.add('search-active')
+    searchInput.focus()
+}
+
+function closeSearch() {
+    if (!mapTriggerWrapper.classList.contains('search-active')) return
+    mapTriggerWrapper.classList.remove('search-active')
+    searchInput.value = ''
+    searchInput.blur()
+    searchResults.innerHTML = ''
+    searchResults.classList.add('hidden')
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        settingsPanel.classList.remove('open')
+        closeSearch()
+    }
+})
+
+citySearchBtn.addEventListener('click', openSearch)
+
+document.addEventListener('click', (e) => {
+    if (!searchBox.contains(e.target)) {
+        closeSearch()
     }
 })
 
@@ -324,8 +366,7 @@ function updateTogglesUI() {
 
 function setupSidebar() {
     const menuBtn = document.getElementById('menu-btn')
-    const closeBtn = document.getElementById('close-btn')
-    const sidebar = document.getElementById('sidebar')
+    const sidebarCloseBtn = document.getElementById('sidebar-close-btn')
     const overlay = document.getElementById('sidebar-overlay')
 
     menuBtn.addEventListener('click', () => {
@@ -333,7 +374,7 @@ function setupSidebar() {
         overlay.classList.add('show')
     })
 
-    closeBtn.addEventListener('click', closeSidebar)
+    sidebarCloseBtn.addEventListener('click', closeSidebar)
     overlay.addEventListener('click', closeSidebar)
 }
 
