@@ -10,6 +10,9 @@ const cityName = document.getElementById('city-name')
 const timezoneName = document.getElementById('timezone')
 const appOverlay = document.getElementById('app-overlay')
 const hideUiBtn = document.getElementById('hide-ui-btn')
+const settingsBtn = document.getElementById('settings-btn')
+const settingsPanel = document.getElementById('settings-panel')
+const closeSettingsBtn = document.getElementById('close-settings-btn')
 const hideHint = document.getElementById('hide-hint')
 const searchInput = document.getElementById('city-search')
 const searchResults = document.getElementById('search-results')
@@ -208,6 +211,26 @@ document.addEventListener('click', () => {
     }
 })
 
+settingsBtn.addEventListener('click', (e) => {
+    closeSidebar()
+    settingsPanel.classList.add('open')
+})
+
+closeSettingsBtn.addEventListener('click', (e) => {
+    settingsPanel.classList.remove('open')
+})
+
+document.addEventListener('click', (e) => {
+    if (!settingsPanel.contains(e.target) && !settingsBtn.contains(e.target)) {
+        settingsPanel.classList.remove('open')
+    }
+})
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        settingsPanel.classList.remove('open')
+    }
+})
 
 // ==========================================
 // 4. APPLICATION FUNCTIONS

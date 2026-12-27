@@ -61,21 +61,9 @@
                 </div>
                 
                 <div class="setting-row">
-                    <span>Temperature</span>
-                    <div class="toggle-group" id="temp-toggle">
-                        <button class="toggle-btn active" data-val="c">°C</button>
-                        <button class="toggle-btn" data-val="f">°F</button>
-                    </div>
-                </div>
-                
-                <div class="setting-row">
-                    <span>Time Format</span>
-                    <div class="toggle-group" id="time-toggle">
-                        <button class="toggle-btn active" data-val="24">24h</button>
-                        <button class="toggle-btn" data-val="12">12h</button>
-                    </div>
-                </div>
-                <button id="hide-ui-btn">Hide Interface 👁️</button>
+                    <button id="hide-ui-btn">Hide Interface 👁️</button>
+                    <button id="settings-btn">⚙️</button>
+                </div>    
             </div>
         </div>
         
@@ -96,20 +84,43 @@
     <div id="hide-hint">Click anywhere to restore interface 👁️</div>
     
     <div id="map-modal" class="hidden">
-    <div class="map-modal-content">
-        <div class="map-modal-header">
-            <div>
-                <h3>World Live Cams</h3>
-                <span class="live-dot">●</span>
-                <span id="map-subtitle"> — Live Locations</span>
+        <div class="map-modal-content">
+            <div class="map-modal-header">
+                <div>
+                    <h3>World Live Cams</h3>
+                    <span class="live-dot">●</span>
+                    <span id="map-subtitle"> — Live Locations</span>
+                </div>
+                <div class="map-header-actions">
+                    <button id="iss-btn" type="button">🚀 ISS, Earth Orbit</button>
+                    <button id="close-map-btn" type="button">×</button>
+                </div>
             </div>
-            <div class="map-header-actions">
-                <button id="iss-btn" type="button">🚀 ISS, Earth Orbit</button>
-                <button id="close-map-btn" type="button">×</button>
+            <div id="world-map"></div>
+        </div>
+    </div>
+
+    <div id="settings-panel">
+        <div class="settings-header">
+            <h3>Settings</h3>
+            <button id="close-settings-btn" type="button">×</button>
+        </div>
+
+        <div class="setting-row">
+            <span>Temperature</span>
+            <div class="toggle-group" id="temp-toggle">
+                <button class="toggle-btn active" data-val="c">°C</button>
+                <button class="toggle-btn" data-val="f">°F</button>
             </div>
         </div>
-        <div id="world-map"></div>
+                
+        <div class="setting-row">
+            <span>Time Format</span>
+            <div class="toggle-group" id="time-toggle">
+                <button class="toggle-btn active" data-val="24">24h</button>
+                <button class="toggle-btn" data-val="12">12h</button>
+            </div>
+        </div>
     </div>
-    </div>    
 </body>
 </html>
